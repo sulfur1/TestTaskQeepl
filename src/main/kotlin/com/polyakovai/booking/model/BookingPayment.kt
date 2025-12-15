@@ -1,14 +1,15 @@
-package com.polyakovai.payments.model
+package com.polyakovai.booking.model
 
-import com.polyakovai.payments.model.enums.BookingPaymentStatus
+import com.polyakovai.booking.model.enums.BookingPaymentStatus
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document
 
-@Document("payments")
+@Document("booking_payments")
 class BookingPayment(
     @Id
     val id: String? = null,
     val bookingId: String,
+    val cvv: String,
     val provider: String,
     var status: BookingPaymentStatus = BookingPaymentStatus.PENDING
 )

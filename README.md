@@ -1,30 +1,114 @@
-# Getting Started
+# Booking Service
 
-### Reference Documentation
-For further reference, please consider the following sections:
+Сервис приема платежей с поддержкой бронирований, нескольких платежных провайдеров и административного интерфейса.
 
-* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
-* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/3.4.13-SNAPSHOT/maven-plugin)
-* [Create an OCI image](https://docs.spring.io/spring-boot/3.4.13-SNAPSHOT/maven-plugin/build-image.html)
-* [Spring Web](https://docs.spring.io/spring-boot/3.4.13-SNAPSHOT/reference/web/servlet.html)
-* [Spring Security](https://docs.spring.io/spring-boot/3.4.13-SNAPSHOT/reference/web/spring-security.html)
-* [Spring Data MongoDB](https://docs.spring.io/spring-boot/3.4.13-SNAPSHOT/reference/data/nosql.html#data.nosql.mongodb)
+Проект реализован на Kotlin с использованием Spring Boot и демонстрирует работу с JWT-аутентификацией, MongoDB и фоновыми задачами.
 
-### Guides
-The following guides illustrate how to use some features concretely:
+---
 
-* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
-* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
-* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
-* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
-* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
-* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
-* [Accessing Data with MongoDB](https://spring.io/guides/gs/accessing-data-mongodb/)
+## Запуск проекта
 
-### Maven Parent overrides
+### Запуск приложения и MongoDB
+```bash
+docker-compose up -d
+```
 
-Due to Maven's design, elements are inherited from the parent POM to the project POM.
-While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
-To prevent this, the project POM contains empty overrides for these elements.
-If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+## API документация
 
+Swagger / OpenAPI доступен по ссылке:  
+[http://localhost:8091/swagger-ui.html](http://localhost:8091/swagger-ui.html)
+
+---
+
+## Стек технологий
+
+- Kotlin
+- Spring Boot
+- Spring Security (JWT)
+- MongoDB
+- Docker / Docker Compose
+- Swagger (OpenAPI)
+- Spring Scheduling
+
+---
+
+## Описание задачи
+
+### Цель
+
+Разработать систему приема платежей, включающую работу с бронированиями, оплатами и проверкой их статусов.  
+Система должна быть безопасной, поддерживать разные платежные провайдеры и включать административный интерфейс.
+
+---
+
+## Функциональные требования
+
+### Регистрация бронирования
+
+- Реализовать публичное API для регистрации бронирования.
+- API должно возвращать токен, необходимый для дальнейшей оплаты.
+
+### Оплата бронирования
+
+- Реализовать публичное API для проведения оплаты на основании токена и данных карты.
+- Поддержать два замоканных платежных провайдера:
+    - провайдер для России;
+    - провайдер для других стран.
+- Провайдеры должны возвращать статусы:
+    - `SUCCESS`
+    - `FAILED`
+    - `PENDING`
+
+### Управление статусами
+
+- Статусы бронирований:
+    - `NEW`
+    - `PAID`
+    - `CANCELED`
+- Статусы платежей:
+    - `PENDING`
+    - `SUCCESS`
+    - `FAILED`
+- Реализовать API для проверки текущего статуса бронирования и платежа.
+- Клиенты могут работать только со своими бронированиями.
+
+### Отмена бронирования
+
+- Клиенты могут отменять свои бронирования, если они еще не оплачены.
+
+### Административный интерфейс
+
+- Реализовать административное API для:
+    - просмотра всех бронирований;
+    - просмотра всех платежей.
+- Административное API должно быть доступно только пользователям с ролью `ADMIN`.
+
+### Автоматическая проверка статусов
+
+- Реализовать фоновую задачу для автоматической проверки статусов неоплаченных платежей.
+- Задача должна выполняться каждые 5 минут.
+- Проверяются только платежи со статусами `PENDING` и `FAILED`.
+- Статусы обновляются на основании ответов замоканных провайдеров.
+
+---
+
+## Технические требования
+
+- Язык программирования: Kotlin
+- Framework: Spring Boot
+- Безопасность: Spring Security (JWT)
+- База данных: MongoDB
+- Фоновая задача: Spring Scheduling (`@Scheduled`)
+- Хранение данных: бронирования и платежи должны сохраняться в MongoDB
+- Инфраструктура: настройка MongoDB через `docker-compose`
+- API: RESTful
+- Документация API: Swagger / OpenAPI
+- Разграничение доступа:
+    - клиенты работают только со своими бронированиями;
+    - административное API доступно только для роли `ADMIN`
+- Платежные провайдеры:
+    - имитация провайдера для России (быстрые ответы);
+    - имитация провайдера для других стран (возможны задержки)
+- Возвращаемые статусы платежей: `SUCCESS`, `FAILED`, `PENDING`
+
+---

@@ -1,15 +1,15 @@
-package com.polyakovai.payments.controller
+package com.polyakovai.booking.controller
 
-import com.polyakovai.payments.service.BookingPaymentService
-import org.springframework.web.bind.annotation.PostMapping
-import org.springframework.web.bind.annotation.RequestMapping
-import org.springframework.web.bind.annotation.RequestParam
-import org.springframework.web.bind.annotation.RestController
+import com.polyakovai.booking.service.BookingPaymentService
+import org.springframework.web.bind.annotation.*
 
 @RestController
-@RequestMapping("/api/v1/payments")
+@RequestMapping("/api/v1/bookingPayments")
 class BookingPaymentController(private val service: BookingPaymentService) {
 
     @PostMapping
-    fun pay(@RequestParam token: String) = service.pay(token)
+    fun pay(@RequestParam token: String, @RequestParam cvv: String) = service.pay(token, cvv)
+
+    @GetMapping
+    fun getPaymentByBookingId(@RequestParam bookingId: String) = service.getByBookingId(bookingId)
 }

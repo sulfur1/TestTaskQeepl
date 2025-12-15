@@ -1,4 +1,4 @@
-package com.polyakovai.payments
+package com.polyakovai.booking
 
 import org.springframework.boot.autoconfigure.SpringBootApplication
 import org.springframework.boot.runApplication

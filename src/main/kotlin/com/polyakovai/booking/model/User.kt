@@ -1,4 +1,4 @@
-package com.polyakovai.payments.model
+package com.polyakovai.booking.model
 
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document

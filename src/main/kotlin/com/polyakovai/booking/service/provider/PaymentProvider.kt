@@ -1,7 +1,7 @@
-package com.polyakovai.payments.service.provider
+package com.polyakovai.booking.service.provider
 
-import com.polyakovai.payments.model.enums.BookingPaymentStatus
+import com.polyakovai.booking.model.enums.BookingPaymentStatus
 
 interface PaymentProvider {
-    fun pay(): BookingPaymentStatus
+    fun pay(cvv: String): BookingPaymentStatus
 }

@@ -1,4 +1,4 @@
 package com.polyakovai.booking.exception
 
-class BookingPaymentNotFoundException {
+class BookingPaymentNotFoundException(message: String): RuntimeException(message) {
 }

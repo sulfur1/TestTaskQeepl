@@ -1,13 +1,12 @@
-package com.polyakovai.payments.controller
+package com.polyakovai.booking.controller
 
-import com.polyakovai.payments.repository.UserRepository
-import com.polyakovai.payments.security.JwtUtil
-import org.springframework.http.HttpStatus
+import com.polyakovai.booking.exception.UnauthorizedException
+import com.polyakovai.booking.repository.UserRepository
+import com.polyakovai.booking.security.JwtUtil
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
 import org.springframework.web.bind.annotation.RestController
-import org.springframework.web.server.ResponseStatusException
 
 @RestController
 @RequestMapping("/api/v1/auth")
@@ -23,10 +22,10 @@ class AuthController(
     ): String {
 
         val user = userRepository.findByUsername(username)
-            ?: throw ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials")
+            ?: throw UnauthorizedException()
 
         if (user.password != password) {
-            throw ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid credentials")
+            throw UnauthorizedException()
         }
 
         return jwtUtil.generate(user.username, user.role)

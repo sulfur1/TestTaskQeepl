@@ -1,4 +1,4 @@
 package com.polyakovai.booking.exception
 
-class UnauthorizedException {
+class UnauthorizedException(): RuntimeException() {
 }

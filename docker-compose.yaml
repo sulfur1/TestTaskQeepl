@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  db:
+    container_name: mongo_db
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+      - ./mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+    environment:
+      MONGO_INITDB_DATABASE: qeepl
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.runCommand({ ping: 1 })" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  booking-service:
+    build: .
+    ports:
+      - "8091:8091"
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - env/prod.env
+
+volumes:
+  mongo_data:

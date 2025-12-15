@@ -1,4 +1,4 @@
-package com.polyakovai.payments.model.enums
+package com.polyakovai.booking.model.enums
 
 enum class BookingRegistrationStatus {
     NEW, PAID, CANCELED

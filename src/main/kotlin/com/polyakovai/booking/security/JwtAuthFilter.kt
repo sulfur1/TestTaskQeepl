@@ -1,4 +1,4 @@
-package com.polyakovai.payments.security
+package com.polyakovai.booking.security
 
 import jakarta.servlet.FilterChain
 import jakarta.servlet.http.HttpServletRequest

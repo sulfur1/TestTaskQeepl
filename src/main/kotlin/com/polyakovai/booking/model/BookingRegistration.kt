@@ -1,10 +1,10 @@
-package com.polyakovai.payments.model
+package com.polyakovai.booking.model
 
-import com.polyakovai.payments.model.enums.BookingRegistrationStatus
+import com.polyakovai.booking.model.enums.BookingRegistrationStatus
 import org.springframework.data.annotation.Id
 import org.springframework.data.mongodb.core.mapping.Document
 
-@Document("bookings")
+@Document("booking_registrations")
 class BookingRegistration(
     @Id
     val id: String? = null,

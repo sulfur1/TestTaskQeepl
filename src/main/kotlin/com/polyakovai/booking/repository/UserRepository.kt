@@ -1,6 +1,6 @@
-package com.polyakovai.payments.repository
+package com.polyakovai.booking.repository
 
-import com.polyakovai.payments.model.User
+import com.polyakovai.booking.model.User
 import org.springframework.data.mongodb.repository.MongoRepository
 
 interface UserRepository : MongoRepository<User, String> {
