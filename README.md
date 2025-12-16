@@ -18,6 +18,21 @@ docker-compose up -d
 Swagger / OpenAPI доступен по ссылке:  
 [http://localhost:8091/swagger-ui.html](http://localhost:8091/swagger-ui.html)
 
+## Учетные записи для тестирования
+
+### Роль USER
+
+- **username:** `testUserOne`  
+  **password:** `1234`
+
+- **username:** `testUserTwo`  
+  **password:** `1234`
+
+### Роль ADMIN
+
+- **username:** `testAdmin`  
+  **password:** `testAdmin`
+
 ---
 
 ## Стек технологий
